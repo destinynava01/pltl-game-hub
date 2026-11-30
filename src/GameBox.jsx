@@ -157,7 +157,7 @@ function WhatsTheDamageArt() {
 function SpikeArt() {
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[#0b1220] bg-[linear-gradient(rgb(34_211_238/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(34_211_238/0.08)_1px,transparent_1px)] bg-[length:12px_12px]">
-      <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#facc15]">PLTL · Nerves &amp; muscles</p>
+      <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-[0.15em] text-[#facc15]">PLTL · Nerves &amp; muscles</p>
       <p className="mt-1 text-center text-2xl font-black tracking-wide text-[#22d3ee] [text-shadow:0_0_10px_rgb(34_211_238/0.7)]">Spike</p>
       <svg viewBox="0 0 120 50" className="mx-3 mt-auto mb-3" aria-hidden="true">
         {/* left: a neuron's action potential; right: a contracting sarcomere */}
@@ -172,7 +172,6 @@ function SpikeArt() {
           <path d="M68 10 L65 16 L71 22 L65 28 L71 34 L65 40 L68 44" fill="none" stroke="#facc15" strokeWidth="2" strokeLinejoin="round" />
           <path d="M112 10 L115 16 L109 22 L115 28 L109 34 L115 40 L112 44" fill="none" stroke="#facc15" strokeWidth="2" strokeLinejoin="round" />
         </g>
-        <text x="90" y="6" textAnchor="middle" fontSize="6" fill="#f472b6">💪</text>
       </svg>
     </div>
   )
