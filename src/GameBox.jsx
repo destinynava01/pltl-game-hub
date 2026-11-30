@@ -157,12 +157,22 @@ function WhatsTheDamageArt() {
 function SpikeArt() {
   return (
     <div className="relative flex h-full flex-col overflow-hidden bg-[#0b1220] bg-[linear-gradient(rgb(34_211_238/0.08)_1px,transparent_1px),linear-gradient(90deg,rgb(34_211_238/0.08)_1px,transparent_1px)] bg-[length:12px_12px]">
-      <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#facc15]">PLTL · Nervous system</p>
+      <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#facc15]">PLTL · Nerves &amp; muscles</p>
       <p className="mt-1 text-center text-2xl font-black tracking-wide text-[#22d3ee] [text-shadow:0_0_10px_rgb(34_211_238/0.7)]">Spike</p>
       <svg viewBox="0 0 120 50" className="mx-3 mt-auto mb-3" aria-hidden="true">
-        <line x1="0" x2="120" y1="38" y2="38" stroke="#93a3bd" strokeOpacity="0.4" strokeWidth="1" />
-        <path d="M0 38 H34 L42 31 L48 6 L56 44 L62 40 H120" fill="none" stroke="#22d3ee" strokeWidth="2.5" strokeLinejoin="round" />
-        <circle cx="48" cy="6" r="2.5" fill="#facc15" />
+        {/* left: a neuron's action potential; right: a contracting sarcomere */}
+        <line x1="0" x2="56" y1="38" y2="38" stroke="#93a3bd" strokeOpacity="0.4" strokeWidth="1" />
+        <path d="M0 38 H14 L20 31 L25 6 L31 44 L36 40 H56" fill="none" stroke="#22d3ee" strokeWidth="2.5" strokeLinejoin="round" />
+        <circle cx="25" cy="6" r="2.5" fill="#facc15" />
+        <line x1="60" x2="60" y1="6" y2="46" stroke="#93a3bd" strokeOpacity="0.25" strokeDasharray="2 3" />
+        <g strokeLinecap="round">
+          {[16, 26, 36].map((y) => <line key={`a${y}`} x1="68" x2="88" y1={y} y2={y} stroke="#a3e635" strokeWidth="1.8" />)}
+          {[16, 26, 36].map((y) => <line key={`b${y}`} x1="112" x2="92" y1={y} y2={y} stroke="#a3e635" strokeWidth="1.8" />)}
+          {[21, 31].map((y) => <line key={`m${y}`} x1="78" x2="102" y1={y} y2={y} stroke="#f472b6" strokeWidth="4" />)}
+          <path d="M68 10 L65 16 L71 22 L65 28 L71 34 L65 40 L68 44" fill="none" stroke="#facc15" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M112 10 L115 16 L109 22 L115 28 L109 34 L115 40 L112 44" fill="none" stroke="#facc15" strokeWidth="2" strokeLinejoin="round" />
+        </g>
+        <text x="90" y="6" textAnchor="middle" fontSize="6" fill="#f472b6">💪</text>
       </svg>
     </div>
   )
