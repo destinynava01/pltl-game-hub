@@ -210,6 +210,30 @@ export const GAMES = [
     url: 'https://pltl-head-to-head.vercel.app/',
   },
   {
+    id: 'buena',
+    minutes: [15, 40], // for the time filter
+    solo: false, // one student can play it alone
+    source: 'own', // where its questions come from (see SOURCES)
+    shelf: 'any',
+    time: '5–10 min a round · 15–40 min',
+    name: '¡Buena!',
+    tagline: 'The caller reads a clue. Find the answer on your board. Shout ¡Buena!',
+    description:
+      "Our own call-and-mark board game. Every phone gets its own 5×5 board of answers, words and pictures, with a free center. The projector turns over one card at a time and shows (and reads aloud) its clue, never its answer; students drop a bean on the match. Complete the round's pattern and press ¡Buena!: every bean is checked, and a bean on a card that wasn't called puts you out for the round. After each round, everyone goes over the cards with their answers.",
+    best: 'Vocabulary and quick recall for any chapter: terms, structures, numbers, and labeled pictures',
+    subjects: 'Any subject',
+    teams: 'Everyone plays their own board',
+    questions: "Its own cards (a word or a picture, with clues), plus the short answers of the question bank's multiple-choice questions",
+    howToPlay: [
+      'The leader opens the lobby and shows the join code. Students join on their phones.',
+      "Pick the course, professor and chapters, and the round patterns (any line, or pattern rounds like four corners, the X, or a full board). Leave the question bank's answers on to fill the deck.",
+      'Every phone gets its own board. The caller (the projector) turns over one card at a time and shows its clue; the leader calls each card, or lets it call every 8, 12 or 20 seconds.',
+      "Tap the answer on your board to drop a bean. Complete the pattern and press ¡Buena! A bean on a card that wasn't called puts you out for the round.",
+      "The first good ¡Buena! wins the round: the projector shows the winner's board and every card that was called, with its answer (flag a bad one for the reviewers). Then deal new boards. Results and an Excel download at the end.",
+    ],
+    url: 'https://pltl-buena.vercel.app/',
+  },
+  {
     id: 'cascade',
     minutes: [15, 30], // for the time filter
     solo: true, // one student can play it alone

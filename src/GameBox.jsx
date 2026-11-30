@@ -390,7 +390,41 @@ function HeadToHeadArt() {
   )
 }
 
-const ART = { cascade: CascadeArt, jeopardy: JeopardyArt, monopoly: MonopolyArt, escape: EscapeArt, imposter: ImposterArt, bakery: BakeryArt, patchknight: PatchKnightArt, organized: OrganizedArt, limitingsuspect: LimitingSuspectArt, whatsthedamage: WhatsTheDamageArt, spike: SpikeArt, muralcrew: MuralCrewArt, roommatefinder: RoommateFinderArt, royalbloodlines: RoyalBloodlinesArt, reefkeeper: ReefKeeperArt, treehousebuilders: TreehouseArt, derivativedojo: DojoArt, auditoriscoming: AuditorArt, beaconpoint: BeaconArt, stadiumblackout: StadiumArt, headtohead: HeadToHeadArt }
+function BuenaArt() {
+  const frames = ['#d6336c', '#f2a20c', '#0c9a8d', '#7048e8', '#c92a2a', '#1c7ed6']
+  const beans = new Set([0, 6, 10, 11, 13, 14, 18])
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden bg-[#fbf1df]">
+      <svg viewBox="0 0 120 12" preserveAspectRatio="none" className="h-4 w-full" aria-hidden="true">
+        {frames.concat(frames).map((c, i) => <path key={i} d={`M${i * 10 + 0.5} 0 h9 v8 l-1.5 2 -1.5 -2 -1.5 2 -1.5 -2 -1.5 2 -1.5 -2 Z`} fill={c} />)}
+      </svg>
+      <p className="mt-1 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#7a5a45]">PLTL · Call &amp; mark</p>
+      <p className="text-center text-2xl font-black leading-tight text-[#d6336c] [text-shadow:2px_2px_0_#f2a20c]">¡Buena!</p>
+      <svg viewBox="0 0 120 64" className="mx-3 mt-auto mb-3" aria-hidden="true">
+        {/* the caller's card */}
+        <g transform="rotate(-8 22 34)">
+          <rect x="4" y="12" width="34" height="44" rx="4" fill="#fffdf7" stroke="#0c9a8d" strokeWidth="2.5" />
+          <rect x="8" y="17" width="26" height="3" rx="1" fill="#7a5a45" opacity="0.5" />
+          {[26, 32, 38, 44].map((y) => <rect key={y} x="8" y={y} width={y === 44 ? 16 : 26} height="2.5" rx="1" fill="#2d1b12" opacity="0.55" />)}
+        </g>
+        {/* a 5x5 board with beans and the free center */}
+        {Array.from({ length: 25 }, (_, i) => {
+          const x = 52 + (i % 5) * 13
+          const y = 2 + Math.floor(i / 5) * 12.4
+          return (
+            <g key={i}>
+              <rect x={x} y={y} width="11" height="10.6" rx="1.5" fill={i === 12 ? '#fff3d6' : '#fffdf7'} stroke={i === 12 ? '#f2a20c' : frames[i % frames.length]} strokeWidth="1.4" />
+              {i === 12 && <text x={x + 5.5} y={y + 7.6} textAnchor="middle" fontSize="7" fill="#d6336c">★</text>}
+              {beans.has(i) && <ellipse cx={x + 5.5} cy={y + 5.3} rx="3.6" ry="2.5" fill="#6b3a1e" transform={`rotate(-18 ${x + 5.5} ${y + 5.3})`} />}
+            </g>
+          )
+        })}
+      </svg>
+    </div>
+  )
+}
+
+const ART = { buena: BuenaArt, cascade: CascadeArt, jeopardy: JeopardyArt, monopoly: MonopolyArt, escape: EscapeArt, imposter: ImposterArt, bakery: BakeryArt, patchknight: PatchKnightArt, organized: OrganizedArt, limitingsuspect: LimitingSuspectArt, whatsthedamage: WhatsTheDamageArt, spike: SpikeArt, muralcrew: MuralCrewArt, roommatefinder: RoommateFinderArt, royalbloodlines: RoyalBloodlinesArt, reefkeeper: ReefKeeperArt, treehousebuilders: TreehouseArt, derivativedojo: DojoArt, auditoriscoming: AuditorArt, beaconpoint: BeaconArt, stadiumblackout: StadiumArt, headtohead: HeadToHeadArt }
 
 export function GameBox({ game, picked, onPick }) {
   // A game without its own cover still gets a plain box (a missing cover must not blank the whole hub)
