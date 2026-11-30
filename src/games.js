@@ -210,6 +210,30 @@ export const GAMES = [
     url: 'https://pltl-head-to-head.vercel.app/',
   },
   {
+    id: 'shortfuse',
+    minutes: [20, 30], // for the time filter
+    solo: false, // one student can play it alone
+    source: 'bank', // where its questions come from (see SOURCES)
+    shelf: 'any',
+    time: '20–30 min (three shifts)',
+    name: 'Short Fuse',
+    tagline: 'The reactor is overheating. Nobody has the whole manual.',
+    description:
+      "A co-op repair game. Every team's reactor is overheating, and each panel is a question from the bank. One teammate, the operator, has the question and the controls; everyone else holds pages of the repair manual, which say which control each answer works. Only the page with the panel's serial number helps, so the crew has to answer together, find the right page, and talk the operator through it. Wrong moves are strikes and burn fuse; three strikes is a meltdown.",
+    best: 'Talking through a chapter together: every answer has to be agreed on and explained out loud',
+    subjects: 'Any subject in the question bank',
+    teams: '1 to 8 crews of 3 to 5, each with its own reactor',
+    questions: "The question bank's multiple-choice and true/false questions (the same ones Jeopardy, Monopoly and Head to Head play)",
+    howToPlay: [
+      'The leader opens the lobby and shows the join code. Students join on their phones and the leader puts them on crews.',
+      'Pick the course, professor and chapters, and the fuse (relaxed, standard or tight).',
+      "Three shifts: coolant lines (cut a wire), the valve bank (the manual changes with the warning light), and the control rods (a two-symbol code split across two teammates' pages).",
+      "On each panel, the operator reads out the serial and the question; the crew answers it, finds the page, and tells the operator which control. The operator job rotates every panel.",
+      'The projector shows every reactor at once. The leader can peek at a crew (the answer stays behind a button), skip a broken panel, and flag a question. Results and an Excel download at the end.',
+    ],
+    url: 'https://pltl-short-fuse.vercel.app/',
+  },
+  {
     id: 'buena',
     minutes: [15, 40], // for the time filter
     solo: false, // one student can play it alone

@@ -424,7 +424,38 @@ function BuenaArt() {
   )
 }
 
-const ART = { buena: BuenaArt, cascade: CascadeArt, jeopardy: JeopardyArt, monopoly: MonopolyArt, escape: EscapeArt, imposter: ImposterArt, bakery: BakeryArt, patchknight: PatchKnightArt, organized: OrganizedArt, limitingsuspect: LimitingSuspectArt, whatsthedamage: WhatsTheDamageArt, spike: SpikeArt, muralcrew: MuralCrewArt, roommatefinder: RoommateFinderArt, royalbloodlines: RoyalBloodlinesArt, reefkeeper: ReefKeeperArt, treehousebuilders: TreehouseArt, derivativedojo: DojoArt, auditoriscoming: AuditorArt, beaconpoint: BeaconArt, stadiumblackout: StadiumArt, headtohead: HeadToHeadArt }
+function ShortFuseArt() {
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden bg-[#0b1014] [background-image:linear-gradient(rgb(56_225_225/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(56_225_225/0.06)_1px,transparent_1px)] [background-size:12px_12px]">
+      <div className="h-2.5 w-full bg-[repeating-linear-gradient(-45deg,#ffb627_0_7px,#12100a_7px_14px)]" />
+      <p className="mt-1 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#38e1e1]">PLTL · Co-op repair</p>
+      <p className="text-center text-2xl font-black uppercase leading-tight text-[#ffb627] [text-shadow:0_2px_0_#000]">Short Fuse</p>
+      <svg viewBox="0 0 120 64" className="mx-3 mt-auto mb-3" aria-hidden="true">
+        {/* the reactor */}
+        <path d="M2 50 H20 M100 50 H118" stroke="#4a5a65" strokeWidth="5" strokeLinecap="round" />
+        <rect x="20" y="6" width="44" height="54" rx="10" fill="#6b7a85" stroke="#000" strokeWidth="1.5" />
+        <rect x="20" y="6" width="44" height="4" fill="#ffb627" />
+        <rect x="26" y="13" width="32" height="36" rx="7" fill="#ff4d4d" />
+        <circle cx="42" cy="31" r="9" fill="#ffd166" opacity="0.8" />
+        {[33, 42, 51].map((x) => <rect key={x} x={x - 2} y="15" width="4" height="12" rx="1" fill="#0b1014" opacity="0.7" />)}
+        <rect x="26" y="53" width="32" height="3" rx="1.5" fill="#0b1014" /><rect x="26" y="53" width="6" height="3" rx="1.5" fill="#ff4d4d" />
+        {/* a manual page with wire rows */}
+        <g transform="rotate(6 92 30)">
+          <rect x="72" y="8" width="40" height="46" rx="3" fill="#f4ecd6" stroke="#cdbf9a" />
+          <rect x="76" y="12" width="20" height="3" rx="1" fill="#2a2312" />
+          {[['#ef4444', 22], ['#3b82f6', 30], ['#facc15', 38], ['#22c55e', 46]].map(([c, y]) => (
+            <g key={y}><rect x="76" y={y} width="16" height="2.5" rx="1" fill="#2a2312" opacity="0.5" /><rect x="96" y={y - 0.5} width="12" height="3.5" rx="1.5" fill={c} /></g>
+          ))}
+        </g>
+        {/* the spark on the fuse */}
+        <path d="M62 8 q6 -6 12 -2" stroke="#8494a0" strokeWidth="1.5" fill="none" />
+        <circle cx="74" cy="6" r="2.5" fill="#ffd166" />
+      </svg>
+    </div>
+  )
+}
+
+const ART = { shortfuse: ShortFuseArt, buena: BuenaArt, cascade: CascadeArt, jeopardy: JeopardyArt, monopoly: MonopolyArt, escape: EscapeArt, imposter: ImposterArt, bakery: BakeryArt, patchknight: PatchKnightArt, organized: OrganizedArt, limitingsuspect: LimitingSuspectArt, whatsthedamage: WhatsTheDamageArt, spike: SpikeArt, muralcrew: MuralCrewArt, roommatefinder: RoommateFinderArt, royalbloodlines: RoyalBloodlinesArt, reefkeeper: ReefKeeperArt, treehousebuilders: TreehouseArt, derivativedojo: DojoArt, auditoriscoming: AuditorArt, beaconpoint: BeaconArt, stadiumblackout: StadiumArt, headtohead: HeadToHeadArt }
 
 export function GameBox({ game, picked, onPick }) {
   // A game without its own cover still gets a plain box (a missing cover must not blank the whole hub)
