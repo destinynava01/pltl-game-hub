@@ -455,7 +455,32 @@ function ShortFuseArt() {
   )
 }
 
-const ART = { shortfuse: ShortFuseArt, buena: BuenaArt, cascade: CascadeArt, jeopardy: JeopardyArt, monopoly: MonopolyArt, escape: EscapeArt, imposter: ImposterArt, bakery: BakeryArt, patchknight: PatchKnightArt, organized: OrganizedArt, limitingsuspect: LimitingSuspectArt, whatsthedamage: WhatsTheDamageArt, spike: SpikeArt, muralcrew: MuralCrewArt, roommatefinder: RoommateFinderArt, royalbloodlines: RoyalBloodlinesArt, reefkeeper: ReefKeeperArt, treehousebuilders: TreehouseArt, derivativedojo: DojoArt, auditoriscoming: AuditorArt, beaconpoint: BeaconArt, stadiumblackout: StadiumArt, headtohead: HeadToHeadArt }
+function GraveyardShiftArt() {
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden bg-[linear-gradient(#1a1338,#0d0b1a)]">
+      <p className="mt-2 text-center text-[10px] font-bold uppercase tracking-[0.3em] text-[#7cf2c0]">PLTL · Trivia survival</p>
+      <p className="text-center text-2xl font-black uppercase leading-tight text-[#f4c95d] [text-shadow:0_2px_0_#000]">Graveyard Shift</p>
+      <svg viewBox="0 0 120 64" className="mt-auto w-full" aria-hidden="true">
+        <circle cx="98" cy="12" r="8" fill="#f7edc6" />
+        <path d="M0 52 Q40 40 70 46 T120 44 V64 H0 Z" fill="#25204a" />
+        {[[22, 48], [46, 46], [74, 45]].map(([x, y], i) => (
+          <path key={i} d={`M${x - 6} ${y + 4} V${y - 6} a6 6 0 0 1 12 0 V${y + 4} Z`} fill="#7a74a0" />
+        ))}
+        <g transform="translate(58 18)">
+          <path d="M-8 14 V0 a8 8 0 0 1 16 0 V14 l-3 -3 l-2.5 3 l-2.5 -3 l-2.5 3 l-2.5 -3 Z" fill="#e8fff6" opacity="0.9" />
+          <circle cx="-3" cy="1" r="1.4" fill="#0d0b1a" /><circle cx="3" cy="1" r="1.4" fill="#0d0b1a" />
+        </g>
+        <g transform="translate(104 38)">
+          <rect x="-12" y="0" width="2.5" height="22" fill="#0a0914" /><rect x="9.5" y="0" width="2.5" height="22" fill="#0a0914" />
+          {[-7, -3, 1, 5].map((x) => <rect key={x} x={x} y="3" width="1.4" height="19" fill="#0a0914" />)}
+          <path d="M-10 4 Q0 -4 10 4" stroke="#0a0914" strokeWidth="1.6" fill="none" />
+        </g>
+      </svg>
+    </div>
+  )
+}
+
+const ART = { graveyardshift: GraveyardShiftArt, shortfuse: ShortFuseArt, buena: BuenaArt, cascade: CascadeArt, jeopardy: JeopardyArt, monopoly: MonopolyArt, escape: EscapeArt, imposter: ImposterArt, bakery: BakeryArt, patchknight: PatchKnightArt, organized: OrganizedArt, limitingsuspect: LimitingSuspectArt, whatsthedamage: WhatsTheDamageArt, spike: SpikeArt, muralcrew: MuralCrewArt, roommatefinder: RoommateFinderArt, royalbloodlines: RoyalBloodlinesArt, reefkeeper: ReefKeeperArt, treehousebuilders: TreehouseArt, derivativedojo: DojoArt, auditoriscoming: AuditorArt, beaconpoint: BeaconArt, stadiumblackout: StadiumArt, headtohead: HeadToHeadArt }
 
 export function GameBox({ game, picked, onPick }) {
   // A game without its own cover still gets a plain box (a missing cover must not blank the whole hub)
