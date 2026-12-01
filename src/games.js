@@ -219,7 +219,7 @@ export const GAMES = [
     name: 'Graveyard Shift',
     tagline: 'Miss a question and you might not make it out.',
     description:
-      "A spooky trivia survival game. Everyone answers each question on their phone. The living who miss go down to the Crypt for a challenge (Pick a Grave, or Speed Dig: three quick questions); lose it and you're a ghost. Ghosts keep answering, so nobody sits out, and three right answers bring a ghost back to life. After the last round, everyone races to the cemetery gate: the living start ahead, and every right answer is a step.",
+      "A spooky trivia survival game. Everyone answers each question on their phone. The living who miss go down to the Crypt for a challenge (Pick a Grave, or Speed Dig: three quick questions); lose it and you're a ghost. Ghosts keep answering, so nobody sits out, and three right answers bring a ghost back to life. After the last round, everyone races to the cemetery gate: the living start ahead, and every right answer is a step. The gate has three locks: three 500-point questions in a row to get out, and a miss knocks you back a step.",
     best: 'A lively whole-class review of a chapter, where every student answers every question',
     subjects: 'Any subject in the question bank',
     teams: 'Everyone plays for themselves',
@@ -229,7 +229,7 @@ export const GAMES = [
       'Pick the course, professor and chapters, and 6, 9 or 12 rounds.',
       'Each round, everyone answers the question on their phone before the bell. Faster right answers score more.',
       "The living who miss go down to the Crypt: Pick a Grave (one is cursed) or Speed Dig (get 2 of 3 right). Losers become ghosts, who keep answering and come back after three right answers.",
-      'The race to the gate: every right answer is a step, and the living start three steps ahead. First through the gate escapes. Results and an Excel download at the end.',
+      'The race to the gate: every right answer is a step, and the living start three steps ahead. At the gate, three 500-point questions in a row open it (a miss knocks you back a step). First through escapes. Results and an Excel download at the end.',
     ],
     url: 'https://pltl-graveyard-shift.vercel.app/',
   },
