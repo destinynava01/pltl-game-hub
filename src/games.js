@@ -219,7 +219,7 @@ export const GAMES = [
     name: 'Graveyard Shift',
     tagline: 'Miss a question and you might not make it out.',
     description:
-      "A spooky trivia survival game. Everyone answers each question on their phone. The living who miss go down to the Crypt for a challenge (Pick a Grave, or Speed Dig: three quick questions); lose it and you're a ghost. Ghosts keep answering, so nobody sits out, and three right answers bring a ghost back to life. After the last round, everyone races to the cemetery gate: the living start ahead, and every right answer is a step. The gate has three locks: three 500-point questions in a row to get out, and a miss knocks you back a step.",
+      "A spooky trivia survival game. Everyone answers each question on their phone. The living who miss go down to the Crypt for a challenge (Pick a Grave, or Speed Dig: three quick questions); lose it and you're a ghost. Ghosts keep answering, so nobody sits out, and three right answers bring a ghost back to life. After the last round, everyone races to the cemetery gate: the living start ahead, and every right answer is a step. A ghost that passes a living player steals their life force (they swap). The gate has three locks: three 500-point questions in a row to get out, and a miss knocks you back a step.",
     best: 'A lively whole-class review of a chapter, where every student answers every question',
     subjects: 'Any subject in the question bank',
     teams: 'Everyone plays for themselves',
