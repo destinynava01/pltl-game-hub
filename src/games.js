@@ -5,6 +5,7 @@
 //   best        what it's best for (shown as "Recommended for")
 //   howToPlay   the steps, in order
 //   subjects    which subjects the game has questions for
+//   covers      what it covers: [course, chapters or topics] pairs (shown as "What it covers")
 //   shelf       which shelf it sits on (see SHELVES)
 //   time        about how long a game takes (shown); minutes: [shortest, longest] (for the time filter)
 //   solo        a single student can play it (for the filter)
@@ -25,6 +26,10 @@ export const GAMES = [
       'Two teams take turns picking a category and a point value. Everyone on the team votes on their phone, and the most popular answer counts. Miss it, and the other team gets a chance to steal.',
     best: 'A fast review of one chapter',
     subjects: 'Biology only',
+    covers: [
+      ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
+      ['General Biology 1', 'Ermolinsky and Carreon chapters in the question bank'],
+    ],
     teams: '2 teams (at least 1 student each)',
     questions: 'Multiple choice & true/false',
     howToPlay: [
@@ -49,6 +54,9 @@ export const GAMES = [
       "Every team gets a patient whose organs are all mixed up, dealt to students' phones as cards. The patient is rebuilt like a puzzle, one body system at a time (say Skeletal, then Cardiovascular, then Nervous): students find the cards that belong to the current system and play them. A wrong card is a rejection and the patient's vitals drop. Rebuild your patient first, with the best vitals, to win.",
     best: 'Body systems: what goes where, and what each organ does',
     subjects: 'Biology (anatomy & physiology)',
+    covers: [
+      ['Anatomy & Physiology', 'Ch 1: all 11 body systems, their organs, and what each organ does'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'A built-in set of 68 organs across all 11 body systems, plus organs instructors submit and reviewers approve',
     howToPlay: [
@@ -73,6 +81,10 @@ export const GAMES = [
       "Two modes. Nervous system: a neuron's voltage is drawn live as teams decide what happens at every moment of an action potential (which channels open, which way the ions move), then send the signal across a synapse. Muscles: teams wake a fiber at the neuromuscular junction, release the calcium, cycle the cross bridges, slide the filaments of a sarcomere, and build a twitch into tetanus on a tension graph. Each right call draws the next piece.",
     best: 'A&P nervous and muscle tissue: the action potential, synapses, the neuromuscular junction, excitation-contraction coupling, the cross-bridge cycle, twitch and tetanus',
     subjects: 'Biology (anatomy & physiology)',
+    covers: [
+      ['Anatomy & Physiology', 'Nervous mode, Ch 11: resting potential, the action potential, refractory periods, myelin, the chemical synapse'],
+      ['Anatomy & Physiology (Duran)', 'Muscle mode, Ch 9: the neuromuscular junction, excitation-contraction coupling, the cross-bridge cycle, the sarcomere, twitch to tetanus'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Built in: two modes (5 nervous rounds, 6 muscle rounds), with the choices shuffled and the numbers different for every team',
     howToPlay: [
@@ -98,6 +110,10 @@ export const GAMES = [
       "Pedigree Detective. Every team is a team of court genealogists with its own royal house and a made-up trait running through the family. Teams cross nobles with Punnett squares, read family trees to name the pattern (autosomal or X-linked, dominant or recessive, or mitochondrial), find the carriers, and work out the heir's odds. The team's family tree fills in on the projector as it goes.",
     best: 'General Biology genetics: Punnett squares, testcrosses, pedigrees, sex linkage, carriers, probability (Ermolinsky Ch 12–13, Carreon Unit 3)',
     subjects: 'Biology (general biology)',
+    covers: [
+      ['General Biology 1', 'Ermolinsky Ch 12–13 · Carreon Unit 3: Punnett squares and testcrosses, pedigree patterns (autosomal, X-linked, mitochondrial), carriers, probability'],
+      ['Beyond Mendel round', 'Incomplete dominance, ABO blood types, dihybrid crosses'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated: every team gets its own family trees and numbers every game (each tree has one clear pattern)',
     howToPlay: [
@@ -122,6 +138,15 @@ export const GAMES = [
       'Teams move around a property board and answer a question to buy the space they land on. Cheap properties ask easier questions and pricey ones ask harder ones. Own a full color set to build, collect rent, and trade with other teams.',
     best: 'A longer, strategic session',
     subjects: 'Any subject',
+    covers: [
+      ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
+      ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
+      ['Statics', 'Ch 1–7, 9 and 10'],
+      ['Electrical Circuits I', 'Ch 1–7 and 9–11'],
+      ['Chemistry and Math', 'Not in the question bank yet: use their own shelves'],
+    ],
     teams: '2–8 teams (at least 1 student each)',
     questions: 'Multiple choice & true/false',
     howToPlay: [
@@ -148,6 +173,12 @@ export const GAMES = [
       'Every team races at the same time through a chain of locks. Each lock is a question students answer by typing, not by picking from choices, and small typos are forgiven. First team out wins.',
     best: 'Lab practicals and vocabulary',
     subjects: 'Any subject',
+    covers: [
+      ['Anatomy & Physiology', 'Typed questions for Robertson\'s and Duran\'s chapters'],
+      ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
+      ['Statics', 'Ch 1–7, 9 and 10'],
+      ['Other courses', 'No typed questions yet (General Biology 1, Computer Science II, Electrical Circuits I, Chemistry, Math)'],
+    ],
     teams: '1–8 teams (solo works)',
     questions: 'Open response (typed answers)',
     howToPlay: [
@@ -166,13 +197,19 @@ export const GAMES = [
     solo: false, // one student can play it alone
     source: 'own', // where its questions come from (see SOURCES)
     time: 'About 5 min a round · 20–40 min',
-    shelf: 'any',
+    shelf: 'free',
     name: 'Imposter',
     tagline: 'Everyone knows the category. Except the alien.',
     description:
       "Each crew gets a secret category, like Stages of mitosis, except one student: the alien. Everyone gives one example out loud (prophase, anaphase...), then the crew votes. In hard mode the alien secretly gets a similar category (Cell cycle), so their clue almost fits: \"interphase\" gives them away.",
     best: 'Explaining concepts and vocabulary out loud',
     subjects: 'Any subject',
+    covers: [
+      ['Anatomy & Physiology', 'Categories for Robertson\'s and Duran\'s chapters'],
+      ['General Biology 1', 'A few categories so far (more are waiting for review)'],
+      ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
+      ['Statics', 'Ch 1–7, 9 and 10'],
+    ],
     teams: '1 or more groups of 4–8 (at least 3 to play)',
     questions: 'Its own category prompts (with examples and a look-alike category)',
     howToPlay: [
@@ -198,6 +235,15 @@ export const GAMES = [
       "Teams duel in a boxing bracket, every fight of a round at the same time. Both corners get the same multiple-choice question from the bank: the first right answer lands a punch, and a wrong answer locks that team out of the question. Lose your first fight and you drop into the Comeback Bracket for a second belt. A ring announcer calls the knockouts out loud.",
     best: 'Fast review of any chapter in the question bank, with a competitive edge',
     subjects: 'Any subject',
+    covers: [
+      ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
+      ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
+      ['Statics', 'Ch 1–7, 9 and 10'],
+      ['Electrical Circuits I', 'Ch 1–7 and 9–11'],
+      ['Chemistry and Math', 'Not in the question bank yet: use their own shelves'],
+    ],
     teams: '2–8 teams (4 or 8 make a full bracket)',
     questions: 'Multiple-choice questions from the shared question bank',
     howToPlay: [
@@ -214,7 +260,7 @@ export const GAMES = [
     minutes: [15, 30], // for the time filter
     solo: false, // one student can play it alone
     source: 'bank', // where its questions come from (see SOURCES)
-    shelf: 'any',
+    shelf: 'free',
     time: '15–30 min (6, 9 or 12 rounds, then the race)',
     name: 'Graveyard Shift',
     tagline: 'Miss a question and you might not make it out.',
@@ -222,6 +268,15 @@ export const GAMES = [
       "A spooky trivia survival game. Everyone answers each question on their phone. The living who miss go down to the Crypt for a challenge (Pick a Grave, or Speed Dig: three quick questions); lose it and you're a ghost. Ghosts keep answering, so nobody sits out, and three right answers bring a ghost back to life. After the last round, everyone races to the cemetery gate: the living start ahead, and every right answer is a step. A ghost that passes a living player steals their life force (they swap). The gate has three locks: three 500-point questions in a row to get out, and a miss knocks you back a step.",
     best: 'A lively whole-class review of a chapter, where every student answers every question',
     subjects: 'Any subject in the question bank',
+    covers: [
+      ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
+      ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
+      ['Statics', 'Ch 1–7, 9 and 10'],
+      ['Electrical Circuits I', 'Ch 1–7 and 9–11'],
+      ['Chemistry and Math', 'Not in the question bank yet: use their own shelves'],
+    ],
     teams: 'Everyone plays for themselves',
     questions: "The question bank's multiple-choice and true/false questions (the same ones Jeopardy, Monopoly and Head to Head play)",
     howToPlay: [
@@ -246,6 +301,15 @@ export const GAMES = [
       "A co-op repair game. Every team's reactor is overheating, and each panel is a question from the bank. One teammate, the operator, has the question and the controls; everyone else holds pages of the repair manual, which say which control each answer works. Only the page with the panel's serial number helps, so the crew has to answer together, find the right page, and talk the operator through it. Wrong moves are strikes and burn fuse; three strikes is a meltdown.",
     best: 'Talking through a chapter together: every answer has to be agreed on and explained out loud',
     subjects: 'Any subject in the question bank',
+    covers: [
+      ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
+      ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
+      ['Statics', 'Ch 1–7, 9 and 10'],
+      ['Electrical Circuits I', 'Ch 1–7 and 9–11'],
+      ['Chemistry and Math', 'Not in the question bank yet: use their own shelves'],
+    ],
     teams: '1 to 8 crews of 3 to 5, each with its own reactor',
     questions: "The question bank's multiple-choice and true/false questions (the same ones Jeopardy, Monopoly and Head to Head play)",
     howToPlay: [
@@ -262,7 +326,7 @@ export const GAMES = [
     minutes: [15, 40], // for the time filter
     solo: false, // one student can play it alone
     source: 'own', // where its questions come from (see SOURCES)
-    shelf: 'any',
+    shelf: 'free',
     time: '5–10 min a round · 15–40 min',
     name: '¡Buena!',
     tagline: 'The caller reads a clue. Find the answer on your board. Shout ¡Buena!',
@@ -270,6 +334,16 @@ export const GAMES = [
       "Our own call-and-mark board game. Every phone gets its own 5×5 board of answers, words and pictures, with a free center. The projector turns over one card at a time and shows (and reads aloud) its clue, never its answer; students drop a bean on the match. Complete the round's pattern and press ¡Buena!: every bean is checked, and a bean on a card that wasn't called puts you out for the round. After each round, everyone goes over the cards with their answers.",
     best: 'Vocabulary and quick recall for any chapter: terms, structures, numbers, and labeled pictures',
     subjects: 'Any subject',
+    covers: [
+      ['Its own cards', 'Words and pictures leaders add for any course'],
+      ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
+      ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
+      ['Statics', 'Ch 1–7, 9 and 10'],
+      ['Electrical Circuits I', 'Ch 1–7 and 9–11'],
+      ['Chemistry and Math', 'Only cards leaders add (no bank answers yet)'],
+    ],
     teams: 'Everyone plays their own board',
     questions: "Its own cards (a word or a picture, with clues), plus the short answers of the question bank's multiple-choice questions",
     howToPlay: [
@@ -294,6 +368,12 @@ export const GAMES = [
       "Put a process in order as a team: the phases of mitosis, the steps of balancing an equation, a titration. Each step is a card dealt to someone's phone, and only they can see it. Talk it out and play the cards in order. One wrong card and the whole chain collapses: the cards are re-dealt and the team starts over.",
     best: 'Processes and procedures with a set order',
     subjects: 'Any subject',
+    covers: [
+      ['Biology', 'Anatomy & Physiology, General Biology 1: processes in order'],
+      ['Chemistry', 'General Chemistry 1 and 2: procedures and processes'],
+      ['Math', 'College Algebra, Pre-Calculus, Calculus 1, Elementary Statistics, Math for Business & Social Sciences: worked problems, one line at a time'],
+      ['Business & Engineering', 'Intro to Financial Accounting, Computer Science II, Statics, Electrical Circuits I: procedures'],
+    ],
     teams: '1–8 teams (3–6 students each works best)',
     questions: 'Sequences of steps, filed under each professor\'s chapters (starter sets for every course, plus your own)',
     howToPlay: [
@@ -320,6 +400,9 @@ export const GAMES = [
       "Chemistry conversions come in as kitchen orders. The line cook writes the conversion chain on their phone: if a factor is flipped or the units don't cancel, the dish burns. Right setup but wrong math or sig figs? Undercooked. Get it all right before the customer walks out.",
     best: 'Dimensional analysis and sig figs',
     subjects: 'Chemistry',
+    covers: [
+      ['General Chemistry 1', 'Matter and measurement: metric prefixes, sig figs and dimensional analysis; then grams, moles and molecules; molarity, density and stoichiometry'],
+    ],
     teams: '1–8 teams (solo works, at least 1 student each)',
     questions: 'Built-in orders with random numbers (no question bank needed)',
     howToPlay: [
@@ -346,6 +429,9 @@ export const GAMES = [
       "Someone broke into the hospital pharmacy and a patient fell ill. Each team gets its own case (its own stolen medicine, suspects and numbers) and cracks it in four acts: balance the crime lab's test reactions (single displacement, double displacement, strong acid + strong base), turn the residue's silver chloride precipitate into moles and a molar mass to identify the medicine, convert prescription doses from mg to mmol to find the stolen bottle, and work out how much is missing to name the thief.",
     best: 'Stoichiometry: balancing equations, moles and molar mass, mole ratios',
     subjects: 'Chemistry',
+    covers: [
+      ['General Chemistry 1', 'Stoichiometry: balancing single displacement, double displacement and acid-base reactions; moles and molar mass; mole ratios; mg to mmol'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated cases (no question bank): every team gets different numbers every game',
     howToPlay: [
@@ -371,6 +457,9 @@ export const GAMES = [
       "Lewis Lab as an apartment complex. Atoms apply to move in as molecules and ions: the central atom is the landlord, bonds are shared rooms, lone pairs are private rooms, and the valence electrons are the deposit. Teams build Lewis structures on their phones, check formal charges and octet exceptions, and name each molecule's floor plan (VSEPR). Every right answer adds a floor to the team's building.",
     best: 'Gen Chem 1 bonding and molecular geometry: valence electrons, Lewis structures, formal charge, resonance, octet exceptions, VSEPR shapes and bond angles, bond polarity',
     subjects: 'Chemistry (general chemistry 1)',
+    covers: [
+      ['General Chemistry 1', 'Bonding and molecular geometry: valence electrons, Lewis structures, formal charge, resonance, octet exceptions, VSEPR shapes and bond angles, bond polarity'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Built in: about 60 molecules and ions, drawn at random for every team (the best Lewis structure is worked out by formal charges)',
     howToPlay: [
@@ -396,6 +485,9 @@ export const GAMES = [
       "Titration Station. Every team keeps an aquarium with its own fish, which need the water at the right pH. Teams test the water (strong acids and bases), work weak acids with Ka, mix a buffer that suits their fish, and titrate a sample while its curve draws itself on the projector. Every right answer adds a fish, and the water shows the pH of the team's latest sample.",
     best: 'Gen Chem 2 acids and bases: pH and pOH, weak acids and Ka, percent ionization, buffers (Henderson–Hasselbalch), titration curves and indicators, acidic and basic salts',
     subjects: 'Chemistry (general chemistry 2)',
+    covers: [
+      ['General Chemistry 2', 'Acid-base theory and aqueous equilibria: pH and pOH, weak acids and Ka, percent ionization, buffers (Henderson–Hasselbalch), titration curves and indicators, acidic and basic salts'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated: every team gets its own fish, acids, buffers and titration every game',
     howToPlay: [
@@ -421,6 +513,9 @@ export const GAMES = [
       "Calculus 1 derivative rules, one belt at a time: power, exponentials and logs, product, quotient, chain, and trig, with implicit differentiation and a black belt as options. Students type each derivative the way they'd write it, with a live preview, and any correct form counts. Every right answer breaks a board on the projector.",
     best: 'Calculus 1: the derivative rules (power, eˣ and ln x, product, quotient, chain, trig and inverse trig), implicit and logarithmic differentiation',
     subjects: 'Math (calculus 1)',
+    covers: [
+      ['Calculus 1', 'Unit 2 (3.3–3.9): power, eˣ and ln x, product, quotient, chain, trig and inverse trig, implicit and logarithmic differentiation'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated: every team gets its own functions every game',
     howToPlay: [
@@ -446,6 +541,9 @@ export const GAMES = [
       "Every team keeps a lighthouse on a rocky point at night. Teams convert degrees and radians, find quadrants, reference and coterminal angles, read exact sin, cos and tan off the unit circle, work with signs, sec, csc and cot, and finish with arc length, sector area and speed. The beam swings to every angle they solve, and every right answer guides a ship into the team's harbor.",
     best: 'Pre-Calculus: radians and degrees, quadrants, reference and coterminal angles, the unit circle and exact trig values, signs of the trig functions, reciprocal functions, arc length, sector area, linear and angular speed',
     subjects: 'Math (Pre-Calculus)',
+    covers: [
+      ['Pre-Calculus', 'Unit 1 (5.1–5.4): degrees and radians, quadrants, reference and coterminal angles, the unit circle and exact values, signs, reciprocal functions, arc length, sector area, linear and angular speed'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated: every team gets its own angles and numbers every game',
     howToPlay: [
@@ -471,6 +569,10 @@ export const GAMES = [
       "A food truck lost its menu board, but the old receipts survived (\"2 tacos + 1 agua fresca = $8.50\"). Every order is a system of equations with 2 or 3 unknown prices. Teams solve for the prices, then ring up a new customer's order: the damage. Every team gets its own generated orders.",
     best: 'College algebra: systems of linear equations (2 and 3 variables), substitution and elimination',
     subjects: 'Math (college algebra)',
+    covers: [
+      ['College Algebra', '7.1 systems of linear equations (2 and 3 variables), with a Jumpstart mode'],
+      ['Math for Business & Social Sciences', 'Unit 1: systems of equations (7.1–7.2)'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated systems (no question bank): every team gets different numbers every game, always with exactly one solution',
     howToPlay: [
@@ -497,6 +599,10 @@ export const GAMES = [
       "The projector shows one big mural, with a different scene every game, and every team owns a section of it. Each step shows a piece sketched on a grid: build its equation from the toolkit stencils, read its domain and range, find how steep it is, and mirror it across y = x. Every right answer sprays the piece onto the team's wall in its color.",
     best: 'College algebra: transformations of the toolkit functions, domain and range, rates of change, inverses (3.2, 3.3, 3.5, 3.7)',
     subjects: 'Math (college algebra)',
+    covers: [
+      ['College Algebra', '3.2 domain and range, 3.3 rates of change, 3.5 transformations, 3.7 inverses, with a Jumpstart mode'],
+      ['Math for Business & Social Sciences', 'Unit 1: toolkit functions, domain and range'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated pieces (no question bank): every team gets its own pieces and numbers every game',
     howToPlay: [
@@ -520,8 +626,11 @@ export const GAMES = [
     tagline: 'Will It Hold? Build it right, and it stands.',
     description:
       "Every team builds a treehouse, and every problem comes with a drawing: planks with their supports and loads, ropes and their angles, a crank, a roof truss. Teams plan with free-body diagrams, find rope tensions, moments, plank and cantilever reactions, and truss member forces. Every right answer adds a piece to the team's treehouse on the projector.",
-    best: 'Statics: free-body diagrams and supports, particle equilibrium, moments, rigid-body equilibrium (beams and cantilevers), trusses by joints, zero-force members, composite centroids (Hibbeler Ch 3–6, 9)',
+    best: 'Statics: free-body diagrams and supports, particle equilibrium, moments, rigid-body equilibrium (beams and cantilevers), trusses by joints, zero-force members, composite centroids (Statics Ch 3–6, 9)',
     subjects: 'Engineering (Statics)',
+    covers: [
+      ['Statics', 'Ch 3 rope tensions (particle equilibrium), Ch 4 moments, Ch 5 beams and cantilevers (supports, reactions, distributed loads), Ch 6 trusses (joints, zero-force members), Ch 9 composite centroids'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated: every team gets its own numbers every game, each with its drawing',
     howToPlay: [
@@ -547,6 +656,9 @@ export const GAMES = [
       "It's month-end, and every team keeps the books for its own small business. Teams spot the kind of adjustment, work out the amount, write the journal entry (debit, credit, amount), figure out what a forgotten entry does to the statements, and close the books. Every right answer stamps a document APPROVED, and the auditor's car gets closer on the projector.",
     best: 'Intro to Financial Accounting: adjusting entries (prepaid expenses, unearned revenue, accrued expenses and revenue, depreciation), their effect on the statements, adjusted balances and book value',
     subjects: 'Business (Accounting)',
+    covers: [
+      ['Intro to Financial Accounting', 'Ch 3 adjusting entries: prepaid expenses, unearned revenue, accrued expenses and revenue, depreciation, their effect on the statements, adjusted balances, closing the books'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated: every team gets its own company, month and numbers every game',
     howToPlay: [
@@ -572,6 +684,9 @@ export const GAMES = [
       "The big game starts at 8 and every team's stadium is dark. Every problem comes with its circuit drawn: Ohm's law and power, series and parallel, KCL and KVL, nodal and mesh analysis, superposition, and Thevenin with maximum power. Every right answer lights up more of the team's stadium on the projector, from the light towers to the jumbotron.",
     best: "Electrical Circuits I: Ohm's law, power and energy, equivalent resistance and dividers, KCL and KVL, the passive sign convention, nodal and mesh analysis, superposition, Thevenin equivalents and maximum power transfer",
     subjects: 'Engineering (Electrical Circuits I)',
+    covers: [
+      ['Electrical Circuits I', 'Ch 1–2: Ohm\'s law, power, series and parallel, dividers, KCL and KVL · Ch 3: nodal and mesh analysis · Ch 4: superposition, Thevenin, maximum power transfer'],
+    ],
     teams: '1–8 teams (at least 1 student each)',
     questions: 'Generated: every team gets its own circuits every game, each drawn as a schematic',
     howToPlay: [
@@ -596,6 +711,10 @@ export const GAMES = [
       "An RPG where every zone is bugged: the shop's math is wrong, windmills spin forever, swords point to the wrong things, the dungeon never stops generating rooms. Students fix real C++ to repair the world: CS1 review (variables, if/else, loops, functions, arrays & strings) and CS2 (linked lists, pointers, classes, inheritance & virtual functions, templates, exceptions, recursion, stacks & queues, sorting, searching).",
     best: 'CS1 review and CS2: debugging and reading C++',
     subjects: 'Computer science (C++)',
+    covers: [
+      ['Computer Science II', 'Linked lists, pointers, classes, inheritance and virtual functions, templates, exceptions, recursion, stacks and queues, sorting, searching'],
+      ['Computer Science I review', 'Variables, if/else, loops, functions, arrays and strings'],
+    ],
     teams: 'Solo or small groups (one screen each)',
     questions: 'Built-in banks of 20 C++ bugs per topic (300 in all): fill in the blank, find & fix, put in order, predict the output',
     howToPlay: [
@@ -609,10 +728,12 @@ export const GAMES = [
   },
 ]
 
-// The shelves, top to bottom: games that work with any subject first, then one shelf per subject, A to Z.
+// The shelves, top to bottom: team games any course can use, then every-student-for-themselves games (any course),
+// then one shelf per subject, A to Z.
 // comingSoon: empty "coming soon" spots on that shelf.
 export const SHELVES = [
-  { id: 'any', title: 'Any subject', note: 'Use questions from any course in the shared bank', comingSoon: 0 },
+  { id: 'any', title: 'Any subject', note: 'Team games any course can use', comingSoon: 0 },
+  { id: 'free', title: 'Free for all', note: 'Every student plays for themselves, with any course', comingSoon: 0 },
   { id: 'biology', title: 'Biology', note: 'Built for biology questions', comingSoon: 0 },
   { id: 'business-engineering', title: 'Business & Engineering', note: 'Built for computer science, engineering and business', comingSoon: 0 },
   { id: 'chemistry', title: 'Chemistry', note: 'Built for chemistry skills', comingSoon: 0 },

@@ -18,7 +18,7 @@ const NO_FILTERS = { text: '', subject: null, time: null, solo: false, source: n
 // Does a game pass the filters?
 function matches(game, f) {
   const text = f.text.trim().toLowerCase()
-  if (text && ![game.name, game.tagline, game.description, game.best, game.subjects].join(' ').toLowerCase().includes(text)) return false
+  if (text && ![game.name, game.tagline, game.description, game.best, game.subjects, ...game.covers.flat()].join(' ').toLowerCase().includes(text)) return false
   if (f.subject && game.shelf !== f.subject) return false
   if (f.time && !TIMES.find((t) => t.id === f.time).fits(game)) return false
   if (f.solo && !game.solo) return false
@@ -65,7 +65,8 @@ export default function App() {
   return (
     // Wide screens: shelves on the left and the picked game on the right, each scrolling on its own. Phones: one page.
     <main className="room min-h-dvh overflow-x-hidden text-ink lg:h-dvh lg:overflow-hidden">
-      <div className="mx-auto flex max-w-[1500px] flex-col gap-6 px-4 py-6 lg:h-full lg:flex-row lg:gap-8 lg:py-5">
+      {/* Bottom padding keeps the corner "How to navigate" button from covering the last shelf or the Host button */}
+      <div className="mx-auto flex max-w-[1500px] flex-col gap-6 px-4 pb-20 pt-6 lg:h-full lg:flex-row lg:gap-8 lg:pb-16 lg:pt-5">
       <div className="flex min-w-0 flex-1 flex-col lg:min-h-0">
       <header className="shrink-0 text-center lg:pt-2">
         <p className="text-xs font-bold uppercase tracking-[0.4em] text-muted">Peer-Led Team Learning</p>
@@ -120,6 +121,19 @@ export default function App() {
           <span className="mt-0.5 block text-lg font-bold">{game.best}</span>
         </p>
 
+        {/* The courses and chapters it covers */}
+        <div className="mt-3 rounded-xl border-2 border-line bg-night/60 px-4 py-3">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-glow">📖 What it covers</h3>
+          <dl className="mt-2 space-y-1.5 text-sm">
+            {game.covers.map(([course, what]) => (
+              <div key={course}>
+                <dt className="inline font-bold">{course}: </dt>
+                <dd className="inline text-muted">{what}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
         <ul className="mt-3 flex flex-wrap gap-2 text-xs font-bold">
           <li className={`rounded-full border px-3 py-1 ${game.subjects === 'Any subject' ? 'border-line text-muted' : 'border-glow text-glow'}`}>
             📚 {game.subjects}
@@ -152,7 +166,56 @@ export default function App() {
       </section>
       )}
       </div>
+
+      <NavigateHelp />
     </main>
+  )
+}
+
+// "How to navigate": a button in the bottom-right corner that opens a short guide to the hub
+function NavigateHelp() {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event) => { if (event.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const steps = [
+    ['Pick a shelf', 'Any subject: team games any course can use. Free for all: every student plays for themselves. Then a shelf for each subject.'],
+    ['Narrow it down', 'Search by course or topic (try "Statics" or "titration"), or tap the Subject, Time and Questions chips.'],
+    ['Pick a game', 'Click or tap a box, or use the ◀ ▶ arrow keys. Its details open on the side (below on a phone).'],
+    ['Check what it covers', 'The 📖 box lists the courses and chapters it has questions for, and ⭐ says what it works best for.'],
+    ['Host it', 'Press ▶ Host (or Enter). The game opens in its own site, where you pick the chapters and show the join code.'],
+    ['Students join', 'They scan the QR code or type the join code on their phones. No accounts needed.'],
+  ]
+
+  return (
+    <div className="fixed bottom-4 right-4 z-20 flex flex-col items-end gap-2">
+      {open && (
+        <section id="navigate-help" role="dialog" aria-label="How to navigate the hub"
+          className="scroll-soft max-h-[70dvh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-2 border-glow/70 bg-dusk/95 p-4 text-sm shadow-2xl backdrop-blur">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="font-display text-base text-glow">How to navigate</h2>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close the guide" className="text-lg leading-none text-muted hover:text-glow">✕</button>
+          </div>
+          <ol className="mt-3 space-y-2.5">
+            {steps.map(([title, text], i) => (
+              <li key={title} className="flex gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-glow text-xs font-black text-on-glow">{i + 1}</span>
+                <span className="leading-relaxed"><b>{title}.</b> <span className="text-muted">{text}</span></span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="navigate-help"
+        className="rounded-full border-2 border-glow bg-dusk/95 px-4 py-2 text-sm font-bold text-glow shadow-xl backdrop-blur transition hover:bg-glow hover:text-on-glow focus:outline-2 focus:outline-offset-2 focus:outline-glow">
+        {open ? '✕ Close guide' : '❓ How to navigate'}
+      </button>
+    </div>
   )
 }
 
