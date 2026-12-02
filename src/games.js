@@ -109,10 +109,10 @@ export const GAMES = [
     tagline: 'Trace the hidden trait through the royal family.',
     description:
       "Pedigree Detective. Every team is a team of court genealogists with its own royal house and a made-up trait running through the family. Teams cross nobles with Punnett squares, read family trees to name the pattern (autosomal or X-linked, dominant or recessive, or mitochondrial), find the carriers, and work out the heir's odds. The team's family tree fills in on the projector as it goes.",
-    best: 'General Biology genetics: Punnett squares, testcrosses, pedigrees, sex linkage, carriers, probability (Ermolinsky Ch 12–13, Carreon Unit 3)',
+    best: 'General Biology genetics: Punnett squares, testcrosses, pedigrees, sex linkage, carriers, probability (Ermolinsky Ch 12–13, Carreon Ch 12–13)',
     subjects: 'Biology (general biology)',
     covers: [
-      ['General Biology 1', 'Ermolinsky Ch 12–13 · Carreon Unit 3: Punnett squares and testcrosses, pedigree patterns (autosomal, X-linked, mitochondrial), carriers, probability'],
+      ['General Biology 1', 'Ermolinsky Ch 12–13 · Carreon Ch 12–13: Punnett squares and testcrosses, pedigree patterns (autosomal, X-linked, mitochondrial), carriers, probability'],
       ['Beyond Mendel round', 'Incomplete dominance, ABO blood types, dihybrid crosses'],
     ],
     teams: '1–8 teams (at least 1 student each)',
@@ -141,7 +141,7 @@ export const GAMES = [
     subjects: 'Any subject',
     covers: [
       ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
-      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6–8, 10, 12, 14–16, 20, 22 · Carreon Ch 1–3, 6–8, 10–15, 18'],
       ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
       ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
       ['Statics', 'Ch 1–7, 9 and 10'],
@@ -238,7 +238,7 @@ export const GAMES = [
     subjects: 'Any subject',
     covers: [
       ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
-      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6–8, 10, 12, 14–16, 20, 22 · Carreon Ch 1–3, 6–8, 10–15, 18'],
       ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
       ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
       ['Statics', 'Ch 1–7, 9 and 10'],
@@ -272,7 +272,7 @@ export const GAMES = [
     subjects: 'Any subject in the question bank',
     covers: [
       ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
-      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6–8, 10, 12, 14–16, 20, 22 · Carreon Ch 1–3, 6–8, 10–15, 18'],
       ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
       ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
       ['Statics', 'Ch 1–7, 9 and 10'],
@@ -305,7 +305,7 @@ export const GAMES = [
     subjects: 'Any subject in the question bank',
     covers: [
       ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
-      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6–8, 10, 12, 14–16, 20, 22 · Carreon Ch 1–3, 6–8, 10–15, 18'],
       ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
       ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
       ['Statics', 'Ch 1–7, 9 and 10'],
@@ -340,7 +340,7 @@ export const GAMES = [
     covers: [
       ['Its own cards', 'Words and pictures leaders add for any course'],
       ['Anatomy & Physiology', 'Robertson Ch 1–7, 11–13 · Duran Ch 1, 3, 4, 6, 9, 11'],
-      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6, 10, 14, 20, 22 · Carreon Ch 1, 2, 11–13'],
+      ['General Biology 1', 'Ermolinsky Ch 1, 2, 4, 6–8, 10, 12, 14–16, 20, 22 · Carreon Ch 1–3, 6–8, 10–15, 18'],
       ['Intro to Financial Accounting', 'Ch 1–9 and 11'],
       ['Computer Science II', 'Searching and sorting, pointers, classes, exceptions and templates, recursion, linked lists, stacks and queues, binary trees'],
       ['Statics', 'Ch 1–7, 9 and 10'],
