@@ -13,7 +13,7 @@ function readPick() {
   }
 }
 
-const NO_FILTERS = { text: '', subject: null, time: null, solo: false, source: null }
+const NO_FILTERS = { text: '', subject: null, time: null, solo: false, freeForAll: false, source: null }
 
 // Does a game pass the filters?
 function matches(game, f) {
@@ -22,6 +22,7 @@ function matches(game, f) {
   if (f.subject && game.shelf !== f.subject) return false
   if (f.time && !TIMES.find((t) => t.id === f.time).fits(game)) return false
   if (f.solo && !game.solo) return false
+  if (f.freeForAll && !game.freeForAll) return false
   if (f.source && game.source !== f.source) return false
   return true
 }
@@ -65,10 +66,13 @@ export default function App() {
   return (
     // Wide screens: shelves on the left and the picked game on the right, each scrolling on its own. Phones: one page.
     <main className="room min-h-dvh overflow-x-hidden text-ink lg:h-dvh lg:overflow-hidden">
-      {/* Bottom padding keeps the corner "How to navigate" button from covering the last shelf or the Host button */}
-      <div className="mx-auto flex max-w-[1500px] flex-col gap-6 px-4 pb-20 pt-6 lg:h-full lg:flex-row lg:gap-8 lg:pb-16 lg:pt-5">
+      <div className="mx-auto flex max-w-[1500px] flex-col gap-6 px-4 py-6 lg:h-full lg:flex-row lg:gap-8 lg:py-5">
       <div className="flex min-w-0 flex-1 flex-col lg:min-h-0">
-      <header className="shrink-0 text-center lg:pt-2">
+      <header className="relative shrink-0 text-center lg:pt-2">
+        {/* "How to navigate" sits in the header's top-right corner, so it takes no space of its own */}
+        <div className="absolute right-0 top-0 z-20">
+          <NavigateHelp />
+        </div>
         <p className="text-xs font-bold uppercase tracking-[0.4em] text-muted">Peer-Led Team Learning</p>
         <h1 className="title-glow mt-1 font-display text-3xl text-glow sm:text-5xl">PLTL Game Hub</h1>
         <p className="mt-1 text-sm text-muted">Pick a game. Each one opens its own site.</p>
@@ -121,9 +125,12 @@ export default function App() {
           <span className="mt-0.5 block text-lg font-bold">{game.best}</span>
         </p>
 
-        {/* The courses and chapters it covers */}
-        <div className="mt-3 rounded-xl border-2 border-line bg-night/60 px-4 py-3">
-          <h3 className="text-xs font-bold uppercase tracking-widest text-glow">📖 What it covers</h3>
+        {/* The courses and chapters it covers, collapsed until opened (starts closed again for each game) */}
+        <details key={game.id} className="group mt-3 rounded-xl border-2 border-line bg-night/60 px-4 py-3">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold uppercase tracking-widest text-glow [&::-webkit-details-marker]:hidden">
+            <span>📖 What it covers</span>
+            <span aria-hidden="true" className="text-muted transition group-open:rotate-180">▾</span>
+          </summary>
           <dl className="mt-2 space-y-1.5 text-sm">
             {game.covers.map(([course, what]) => (
               <div key={course}>
@@ -132,13 +139,14 @@ export default function App() {
               </div>
             ))}
           </dl>
-        </div>
+        </details>
 
         <ul className="mt-3 flex flex-wrap gap-2 text-xs font-bold">
           <li className={`rounded-full border px-3 py-1 ${game.subjects === 'Any subject' ? 'border-line text-muted' : 'border-glow text-glow'}`}>
             📚 {game.subjects}
           </li>
           <li className="rounded-full border border-glow/70 px-3 py-1 text-glow">⏱ {game.time}</li>
+          {game.freeForAll && <li className="rounded-full border border-glow/70 px-3 py-1 text-glow">🏁 Free for all</li>}
           <li className="rounded-full border border-line px-3 py-1 text-muted">👥 {game.teams}</li>
           <li className="rounded-full border border-line px-3 py-1 text-muted">❓ {game.questions}</li>
         </ul>
@@ -166,13 +174,11 @@ export default function App() {
       </section>
       )}
       </div>
-
-      <NavigateHelp />
     </main>
   )
 }
 
-// "How to navigate": a button in the bottom-right corner that opens a short guide to the hub
+// "How to navigate": a button in the header's corner that drops down a short guide to the hub
 function NavigateHelp() {
   const [open, setOpen] = useState(false)
 
@@ -184,19 +190,23 @@ function NavigateHelp() {
   }, [open])
 
   const steps = [
-    ['Pick a shelf', 'Any subject: team games any course can use. Free for all: every student plays for themselves. Then a shelf for each subject.'],
-    ['Narrow it down', 'Search by course or topic (try "Statics" or "titration"), or tap the Subject, Time and Questions chips.'],
+    ['Pick a shelf', 'Any subject: games any course can use. Then a shelf for each subject.'],
+    ['Narrow it down', 'Search by course or topic (try "Statics" or "titration"), or tap the chips. 🏁 Free for all shows the games where every student plays for themselves.'],
     ['Pick a game', 'Click or tap a box, or use the ◀ ▶ arrow keys. Its details open on the side (below on a phone).'],
-    ['Check what it covers', 'The 📖 box lists the courses and chapters it has questions for, and ⭐ says what it works best for.'],
+    ['Check what it covers', 'Open the 📖 What it covers box for the courses and chapters it has questions for; ⭐ says what it works best for.'],
     ['Host it', 'Press ▶ Host (or Enter). The game opens in its own site, where you pick the chapters and show the join code.'],
     ['Students join', 'They scan the QR code or type the join code on their phones. No accounts needed.'],
   ]
 
   return (
-    <div className="fixed bottom-4 right-4 z-20 flex flex-col items-end gap-2">
+    <div className="relative text-left">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="navigate-help" aria-label="How to navigate"
+        className="rounded-full border-2 border-glow bg-dusk/95 px-3 py-1.5 text-xs font-bold text-glow shadow-xl transition hover:bg-glow hover:text-on-glow focus:outline-2 focus:outline-offset-2 focus:outline-glow sm:px-4 sm:text-sm">
+        {open ? '✕' : '❓'}<span className="hidden sm:inline">{open ? ' Close guide' : ' How to navigate'}</span>
+      </button>
       {open && (
         <section id="navigate-help" role="dialog" aria-label="How to navigate the hub"
-          className="scroll-soft max-h-[70dvh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-2 border-glow/70 bg-dusk/95 p-4 text-sm shadow-2xl backdrop-blur">
+          className="scroll-soft absolute right-0 top-full mt-2 max-h-[70dvh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border-2 border-glow/70 bg-dusk/95 p-4 text-sm shadow-2xl backdrop-blur">
           <div className="flex items-start justify-between gap-3">
             <h2 className="font-display text-base text-glow">How to navigate</h2>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close the guide" className="text-lg leading-none text-muted hover:text-glow">✕</button>
@@ -211,19 +221,15 @@ function NavigateHelp() {
           </ol>
         </section>
       )}
-      <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="navigate-help"
-        className="rounded-full border-2 border-glow bg-dusk/95 px-4 py-2 text-sm font-bold text-glow shadow-xl backdrop-blur transition hover:bg-glow hover:text-on-glow focus:outline-2 focus:outline-offset-2 focus:outline-glow">
-        {open ? '✕ Close guide' : '❓ How to navigate'}
-      </button>
     </div>
   )
 }
 
 // The filter bar: a search box, then chips for subject, time, solo, and where the questions come from
 function Filters({ filters, setFilters, shown }) {
-  const set = (key, value) => setFilters({ ...filters, [key]: filters[key] === value ? (key === 'solo' ? false : null) : value })
+  const set = (key, value) => setFilters({ ...filters, [key]: filters[key] === value ? (typeof value === 'boolean' ? false : null) : value })
   const chip = (on) => `rounded-full border px-3 py-1 text-xs font-bold transition ${on ? 'border-glow bg-glow text-on-glow' : 'border-line text-muted hover:border-glow hover:text-glow'}`
-  const active = filters.text || filters.subject || filters.time || filters.solo || filters.source
+  const active = filters.text || filters.subject || filters.time || filters.solo || filters.freeForAll || filters.source
   return (
     <div className="mt-4 shrink-0 space-y-2 rounded-2xl border-2 border-line bg-dusk/70 p-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
@@ -240,6 +246,8 @@ function Filters({ filters, setFilters, shown }) {
         <span className="w-20 shrink-0 text-xs font-bold uppercase tracking-wider text-muted">Time</span>
         {TIMES.map((t) => <button key={t.id} type="button" aria-pressed={filters.time === t.id} className={chip(filters.time === t.id)} onClick={() => set('time', t.id)}>⏱ {t.label}</button>)}
         <button type="button" aria-pressed={filters.solo} className={chip(filters.solo)} onClick={() => set('solo', true)}>🙋 Works solo</button>
+        <button type="button" aria-pressed={filters.freeForAll} className={chip(filters.freeForAll)} onClick={() => set('freeForAll', true)}
+          title="Every student plays for themselves, no teams">🏁 Free for all</button>
       </div>
       <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Questions">
         <span className="w-20 shrink-0 text-xs font-bold uppercase tracking-wider text-muted">Questions</span>

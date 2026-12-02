@@ -9,6 +9,7 @@
 //   shelf       which shelf it sits on (see SHELVES)
 //   time        about how long a game takes (shown); minutes: [shortest, longest] (for the time filter)
 //   solo        a single student can play it (for the filter)
+//   freeForAll  every student plays for themselves, no teams (for the Free for all filter)
 //   source      where its questions come from: 'bank' (the shared question bank), 'own' (its own set, built in or
 //               submitted on its site) or 'generated' (new numbers every game)
 //   url         the game's main address (its leader lobby)
@@ -197,7 +198,7 @@ export const GAMES = [
     solo: false, // one student can play it alone
     source: 'own', // where its questions come from (see SOURCES)
     time: 'About 5 min a round · 20–40 min',
-    shelf: 'free',
+    shelf: 'any',
     name: 'Imposter',
     tagline: 'Everyone knows the category. Except the alien.',
     description:
@@ -260,7 +261,8 @@ export const GAMES = [
     minutes: [15, 30], // for the time filter
     solo: false, // one student can play it alone
     source: 'bank', // where its questions come from (see SOURCES)
-    shelf: 'free',
+    shelf: 'any',
+    freeForAll: true, // every student plays for themselves (for the Free for all filter)
     time: '15–30 min (6, 9 or 12 rounds, then the race)',
     name: 'Graveyard Shift',
     tagline: 'Miss a question and you might not make it out.',
@@ -326,7 +328,8 @@ export const GAMES = [
     minutes: [15, 40], // for the time filter
     solo: false, // one student can play it alone
     source: 'own', // where its questions come from (see SOURCES)
-    shelf: 'free',
+    shelf: 'any',
+    freeForAll: true, // every student plays for themselves (for the Free for all filter)
     time: '5–10 min a round · 15–40 min',
     name: '¡Buena!',
     tagline: 'The caller reads a clue. Find the answer on your board. Shout ¡Buena!',
@@ -728,12 +731,10 @@ export const GAMES = [
   },
 ]
 
-// The shelves, top to bottom: team games any course can use, then every-student-for-themselves games (any course),
-// then one shelf per subject, A to Z.
+// The shelves, top to bottom: games that work with any subject first, then one shelf per subject, A to Z.
 // comingSoon: empty "coming soon" spots on that shelf.
 export const SHELVES = [
-  { id: 'any', title: 'Any subject', note: 'Team games any course can use', comingSoon: 0 },
-  { id: 'free', title: 'Free for all', note: 'Every student plays for themselves, with any course', comingSoon: 0 },
+  { id: 'any', title: 'Any subject', note: 'Games any course can use', comingSoon: 0 },
   { id: 'biology', title: 'Biology', note: 'Built for biology questions', comingSoon: 0 },
   { id: 'business-engineering', title: 'Business & Engineering', note: 'Built for computer science, engineering and business', comingSoon: 0 },
   { id: 'chemistry', title: 'Chemistry', note: 'Built for chemistry skills', comingSoon: 0 },
